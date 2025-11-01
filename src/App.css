@@ -1,0 +1,200 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  /* remove default padding so full-bleed hero can match viewport without extra height */
+  padding: 0;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* Hero section background using the hohbg image placed in public/hohbg.png */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* make hero full-bleed even when inside a centered root container */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background-image: url('/hohbg.jpg');
+  /* Zoom-in effect: make the image larger so it appears zoomed in.
+     Increase the percentage (e.g. 120% / 130% / 150%) to zoom in more. */
+  background-size: 120% auto;
+  background-position: center -380px;  /* Pull image up by 200px */
+  background-repeat: no-repeat;
+  color: #fff;
+}
+
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  padding: 0; /* remove internal padding to avoid adding extra height */
+  text-align: center;
+}
+
+/* Centered heading inside the hero (keeps capsule untouched) */
+.hero-center {
+  z-index: 1; /* below the capsule which is z-index:2 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: auto; /* allow interactions inside the hero center */
+}
+.center-title {
+  color: #123928;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 0;
+  font-weight: 800;
+
+}
+.center-subtitle {
+  color: rgba(22, 99, 68, 0.9);
+  margin: 0.8rem 0 0;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  font-weight: 400;
+
+}
+
+/* Button under center subtitle */
+.center-button {
+  margin-top: 1.25rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(90deg, #4caf7a 0%, #134024 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(46,125,50,0.24);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.center-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(46,125,50,0.28);
+}
+.center-button:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 18px rgba(46,125,50,0.22);
+}
+
+/* Ensure hero has no accidental overflow */
+.hero {
+  overflow: hidden;
+}
+
+/* Header styles moved to Navbar.css */
+
+/* Centered capsule styling */
+.hero-capsule {
+  position: absolute;
+  z-index: 2;
+  width: min(600px, 90%);
+  /* let height grow with content and keep items vertically centered */
+  height: auto;
+  min-height: 48px;
+  top: 3rem; /* Align with navbar */
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem 1rem;
+  background: rgba(122, 133, 128, 0.2);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  border: 1px solid rgba(247, 235, 235, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .hero-capsule {
+    height: 80px;
+    padding: 1.25rem;
+    border-radius: 40px;
+    top: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-capsule {
+    height: 70px;
+    padding: 1rem;
+    border-radius: 35px;
+    top: 0.8rem; /* Match navbar position on mobile */
+    width: min(95%, 400px);
+  }
+}
+
+/* Capsule item (text that works like a button) */
+.capsule-item {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  color: #142822;
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 150ms ease, transform 120ms ease, box-shadow 120ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px; /* force consistent vertical size */
+  line-height: 1;
+}
+.capsule-item:hover {
+  background: rgba(1, 33, 20, 0.06);
+  transform: translateY(-2px);
+}
+.capsule-item:active {
+  transform: translateY(0);
+}
+.capsule-item:focus {
+  outline: 2px solid rgba(100,200,150,0.25);
+  outline-offset: 2px;
+}
